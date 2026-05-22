@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --verde: #16a34a;
+  --verde-oscuro: #14532d;
+  --fondo: #f0fdf4;
+}
+
+body {
+  background: var(--fondo);
+  color: #14532d;
+  min-height: 100vh;
+}
