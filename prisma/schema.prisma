@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cancha {
+  id          String    @id @default(cuid())
+  nombre      String
+  ubicacion   String
+  descripcion String
+  precioHora  Int
+  capacidad   Int
+  superficie  String
+  imagen      String?
+  activa      Boolean   @default(true)
+  reservas    Reserva[]
+  createdAt   DateTime  @default(now())
+}
+
+model Reserva {
+  id        String   @id @default(cuid())
+  canchaId  String
+  cancha    Cancha   @relation(fields: [canchaId], references: [id])
+  nombre    String
+  email     String
+  telefono  String
+  fecha     DateTime
+  horaInicio Int
+  horaFin   Int
+  total     Int
+  estado    String   @default("confirmada")
+  createdAt DateTime @default(now())
+
+  @@index([canchaId, fecha])
+}
