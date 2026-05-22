@@ -71,10 +71,26 @@ src/
 prisma/         # Esquema y seed
 ```
 
-## Commits sugeridos (rúbrica)
+## Historial Git (rúbrica)
 
-1. `chore: inicializar proyecto Next.js y Prisma`
-2. `feat(db): modelo Cancha y Reserva con seed`
-3. `feat(api): endpoints de canchas y disponibilidad`
-4. `feat(api): crear y cancelar reservas`
-5. `feat(ui): listado, formulario de reserva y mis reservas`
+Ramas por etapa (cada una termina en su commit):
+
+| Rama | Commit |
+|------|--------|
+| `chore/inicializar-proyecto` | `chore: inicializar proyecto Next.js y Prisma` |
+| `feat/db-modelo-seed` | `feat(db): modelo Cancha y Reserva con seed` |
+| `feat/api-canchas` | `feat(api): endpoints de canchas y disponibilidad` |
+| `feat/api-reservas` | `feat(api): crear y cancelar reservas` |
+| `feat/ui` / `main` | `feat(ui): listado, formulario de reserva y mis reservas` |
+
+### Subir a GitHub
+
+1. Crea el repositorio vacío en GitHub: `JuanTabares15/Canchas-tabares` (sin README ni .gitignore).
+2. En la carpeta del proyecto:
+
+```bash
+git push -u origin main
+git push origin chore/inicializar-proyecto feat/db-modelo-seed feat/api-canchas feat/api-reservas feat/ui
+```
+
+Si Git pide credenciales, usa tu cuenta de GitHub (HTTPS) o configura SSH.
